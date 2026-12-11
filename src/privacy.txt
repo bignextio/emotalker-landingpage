@@ -1,0 +1,175 @@
+Privacy Policy
+Effective Date: December 11, 2026
+Last Updated: December 11, 2026
+1. Introduction
+This Privacy Policy applies to all users who access or use EmoTalker through its official website (https://emotalker.com), mobile applications (Android and iOS), and any associated services, features or platforms (collectively referred to as the "Platform").
+EmoTalker is owned and operated by Soft Code IT Services.
+This Privacy Policy explains how we collect, use, store, process, disclose and protect users' personal information when they access our website, mobile applications or associated services.
+By accessing, registering or using any part of the EmoTalker Platform, you acknowledge that you have read and understood this Privacy Policy.
+This policy is intended to comply with applicable Indian data protection and information technology laws and regulations.
+2. Information We Collect
+Depending on how you use our services and Platform, we may collect the following categories of information:
+2.1 Personal Information
+We may collect information such as:
+* Full name or display name.
+* Email address.
+* Phone number.
+* Age or date of birth, where required.
+* Profile photograph and other profile information.
+* Account registration and authentication details.
+2.2 Account Information
+We may collect and maintain:
+* Account ID and profile details.
+* Login and authentication information.
+* Account preferences and settings.
+* Account status and activity information.
+* User interactions and service usage information.
+2.3 Audio and Video Calling Information
+EmoTalker provides real-time audio and video communication services.
+When you use these features, we may process:
+* Camera and microphone access permissions.
+* Audio and video streams required to establish calls.
+* Call initiation and termination information.
+* Call duration and timestamps.
+* Caller and recipient account identifiers.
+* Call history and related transaction information.
+* Technical connection information required to maintain call quality.
+Audio and video streams are processed to facilitate real-time communication. We do not intentionally record private conversations unless a recording feature is introduced with appropriate notice and authorization.
+2.4 Payment and Wallet Information
+EmoTalker may provide coin packages, wallet services and other paid features.
+When you make a purchase, we or our payment gateway providers may process:
+* Purchased coin package details.
+* Transaction ID and payment reference.
+* Payment status.
+* Purchase amount and transaction date.
+* Wallet balance and transaction history.
+* Payment method information as handled by the payment provider.
+Payment information such as card numbers, UPI details and other sensitive payment credentials may be collected directly by our payment gateway provider. We do not intentionally store complete card credentials on our servers.
+2.5 Device and Technical Information
+When you access our website or mobile applications, we may collect:
+* Device type and model.
+* Operating system and version.
+* Application version.
+* IP address.
+* Browser type and version.
+* Device identifiers where permitted.
+* Network and connectivity information.
+* Crash reports and diagnostic information.
+2.6 Cookies and Similar Technologies
+Our website may use cookies and similar technologies to:
+* Maintain login sessions.
+* Improve website functionality.
+* Remember user preferences.
+* Analyze website performance.
+* Enhance security and prevent fraudulent activities.
+You can manage cookies through your browser settings. Disabling certain cookies may affect website functionality.
+3. How We Use Your Information
+We may use collected information for the following purposes:
+* To create, maintain and manage user accounts.
+* To provide access to EmoTalker's website and mobile applications.
+* To facilitate audio and video communication between users.
+* To manage coin packages, wallet balances and transactions.
+* To maintain call history and account activity records.
+* To process payments and verify transactions.
+* To provide customer support and respond to complaints.
+* To send account verification messages and service notifications.
+* To detect fraudulent activities, unauthorized access and misuse.
+* To investigate reported violations and security incidents.
+* To improve application performance and user experience.
+* To maintain the security and reliability of our services.
+* To comply with applicable laws and legal obligations.
+4. Information Sharing and Disclosure
+We respect users' privacy and do not sell or rent personal information to third parties.
+However, we may share necessary information with:
+4.1 Service Providers
+We may work with third-party providers to operate our Platform, including:
+* Cloud hosting and infrastructure providers.
+* Database and authentication service providers.
+* Audio and video communication infrastructure providers.
+* Payment gateway providers.
+* Security and monitoring service providers.
+* Technical support and analytics providers.
+These providers may process information only as necessary to deliver their services, subject to applicable contractual and legal requirements.
+4.2 Legal Requirements
+We may disclose information when required by applicable law, court orders, government authorities or lawful regulatory requests.
+4.3 Security and Fraud Prevention
+We may disclose relevant information when necessary to investigate fraud, prevent misuse, address security incidents or protect the rights, property and safety of EmoTalker, Soft Code IT Services, our users or the public.
+5. Audio and Video Calling Privacy
+EmoTalker offers real-time audio and video calling functionality.
+When using these services:
+* Camera and microphone permissions are requested when required for calling functionality.
+* Audio and video streams are processed to facilitate communication between participants.
+* We do not intentionally record or publish private calls without appropriate authorization.
+* Call metadata, such as duration, timestamps and participant identifiers, may be retained for service operation, billing, security and dispute resolution.
+* Users must not record, capture, distribute or share another user's private conversations without their consent.
+* Users can manage camera and microphone permissions through their device settings.
+Users are responsible for respecting the privacy and consent of other participants.
+6. Data Storage and Retention
+We retain personal information only for as long as reasonably necessary to:
+* Provide our services.
+* Maintain user accounts.
+* Maintain wallet and transaction records.
+* Resolve disputes and customer complaints.
+* Prevent fraud and unauthorized activities.
+* Comply with applicable legal and regulatory requirements.
+Certain financial, transaction and security records may need to be retained for legally required periods, even after an account deletion request.
+When information is no longer required, we will take appropriate steps to delete or anonymize it, subject to applicable legal obligations.
+7. Information Security
+We implement appropriate technical and organizational security measures to protect personal information against unauthorized access, alteration, disclosure or destruction.
+These measures may include:
+* Secure authentication mechanisms.
+* Encryption where appropriate.
+* Access controls and authorization.
+* Secure data storage.
+* Server and infrastructure security.
+* Internal security reviews.
+* Monitoring for suspicious activities.
+However, no method of electronic transmission or storage is completely secure. We cannot guarantee absolute security of information transmitted through or stored on our Platform.
+8. User Rights and Privacy Choices
+Subject to applicable laws, users may have the right to:
+* Request access to their personal information.
+* Request correction of inaccurate information.
+* Request a copy of their personal data.
+* Request deletion of their account and personal information.
+* Withdraw consent where processing is based on consent.
+* Raise concerns regarding the processing of their personal information.
+* Contact us regarding privacy-related complaints.
+To exercise these rights, please contact us using the details provided below.
+9. Consent Withdrawal, Data Download and Account Deletion
+Users may request withdrawal of consent, access to their personal information, a copy of their data or deletion of their account and associated personal information.
+To submit a request, please contact:
+Email: cooltalk2025@gmail.com
+Please include your registered email address or account details to help us identify your account.
+We will review and process eligible requests in accordance with applicable laws.
+Some information may be retained where legally required or necessary for legitimate security, financial or dispute-resolution purposes.
+10. Children's Privacy
+EmoTalker is not intended for children below the minimum age permitted under applicable laws.
+We do not knowingly collect personal information from children in violation of applicable legal requirements.
+If we become aware that personal information has been collected in violation of applicable age restrictions or consent requirements, we will take appropriate steps to address the issue.
+11. Third-Party Services and Links
+Our website and mobile applications may contain links to third-party websites, payment providers or external services.
+These third-party services operate independently and may have their own privacy policies and terms.
+We are not responsible for the privacy practices or content of external services. Users are encouraged to review the relevant third-party privacy policies before using them.
+12. Changes to This Privacy Policy
+We may update this Privacy Policy from time to time to reflect changes in our services, business practices, technologies or applicable laws.
+Any revised version will be published on https://emotalker.com.
+The updated policy will include the latest revision date. Users are encouraged to review this page periodically.
+13. Grievance Redressal
+For complaints, privacy concerns, abuse reports or other grievances relating to the Platform, please contact our designated Grievance Officer.
+Grievance Officer: Najmal K
+Email: cooltalk2025@gmail.com
+We will review complaints and take appropriate action in accordance with applicable laws.
+14. Ownership and Contact Information
+EmoTalker, including its website and mobile applications, is owned and operated by:
+Company: Soft Code IT Services
+Brand: EmoTalker
+Website: https://emotalker.com
+Email: cooltalk2025@gmail.com
+Phone: +91 8590584464
+Business Address:
+Soft Code IT Services,
+104-Q Ward:14, 2nd Floor, Sahara Centre,
+Opposite Polly Quarters, Calicut Road,
+Perinthalmanna, Angadipuram, Kerala – 679321.
+For any questions or concerns regarding this Privacy Policy, please contact us using the above details.
+© 2026 EmoTalker. All rights reserved.
