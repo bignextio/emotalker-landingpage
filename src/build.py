@@ -83,7 +83,7 @@ def footer(home):
     <div>
       <img class="fl" src="assets/img/emotalker-logo-horizontal-dark.svg" alt="EmoTalker" width="210" height="36">
       <p><strong style="color:var(--cream)">Someone to talk to, anytime.</strong> Audio and video calls with friendly hosts who speak your language.</p>
-      <p style="margin-top:14px">EmoTalker is owned and operated by <strong style="color:var(--cream)">Soft Code IT Services</strong>.</p>
+      <p style="margin-top:14px">By <strong style="color:var(--cream)">BigNext Technologies</strong></p>
     </div>
     <nav aria-label="Explore">
       <h4>Explore</h4>
@@ -108,9 +108,8 @@ def footer(home):
       <ul class="ct">
         <li>Email<br><a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li>Phone<br><a href="tel:+917406666369">{PHONE}</a></li>
-        <li>Grievance Officer<br><span style="color:var(--cream);font-weight:700">Najmal K</span></li>
       </ul>
-      <address style="margin-top:14px">Soft Code IT Services,<br>Krishna Amma Raju Layout Doraisani-Palya,<br>5, Rose Garden Rd, Krishnaraju Layout,<br>JP Nagar 7th Phase, J. P. Nagar,<br>Bengaluru, Karnataka 560076.</address>
+      <address style="margin-top:14px">BigNext Technologies,<br>Krishna Amma Raju Layout Doraisani-Palya,<br>5, Rose Garden Rd, Krishnaraju Layout,<br>JP Nagar 7th Phase, J. P. Nagar,<br>Bengaluru, Karnataka 560076.</address>
     </div>
   </div>
   <div class="foot-bot">
@@ -144,7 +143,7 @@ LANGS = [("മലയാളം","Malayalam","Noto Sans Malayalam"),("தமிழ
 
 FAQ = [
   ("What is EmoTalker?",
-   "EmoTalker is an app for real-time audio and video calls with hosts who speak Indian languages. You top up your wallet with coins and use them for calls. EmoTalker is owned and operated by Soft Code IT Services, Bengaluru."),
+   "EmoTalker is an app for real-time audio and video calls with hosts who speak Indian languages. You top up your wallet with coins and use them for calls. EmoTalker is by BigNext Technologies, Bengaluru."),
   ("How are calls charged?",
    "Calls are paid with coins from your EmoTalker wallet. The coin charges and usage rates for audio and video calls are shown in the app, and coin deductions depend on the service you use. Your wallet keeps a full history of credits and deductions."),
   ("How do I buy coins?",
@@ -156,7 +155,7 @@ FAQ = [
   ("How do I delete my account or get a copy of my data?",
    f'Email <a href="mailto:{EMAIL}">{EMAIL}</a> from your registered email address, or include your account details, and tell us what you need. Some financial and security records may be kept for legally required periods.'),
   ("How do I report someone or raise a complaint?",
-   f'Use the reporting options in the app, or write to our Grievance Officer, Najmal K, at <a href="mailto:{EMAIL}">{EMAIL}</a>. You can also call us on {PHONE}.'),
+   f'Use the reporting options in the app, or write to us at <a href="mailto:{EMAIL}">{EMAIL}</a>. You can also call us on {PHONE}.'),
 ]
 
 def index():
@@ -270,7 +269,7 @@ def index():
       <article class="card"><div class="ico i-lag">{IC["mic"]}</div><h3>No call recording</h3><p>Audio and video are processed only to connect your call. We do not intentionally record or publish private calls.</p></article>
       <article class="card"><div class="ico i-lilac">{IC["shield"]}</div><h3>You control permissions</h3><p>Camera and microphone access is asked for only when a call needs it, and you can change it any time in your device settings.</p></article>
       <article class="card"><div class="ico i-rose">{IC["heart"]}</div><h3>Respect comes first</h3><p>Harassment, abuse, impersonation and recording others without consent are not allowed and can lead to account suspension.</p></article>
-      <article class="card"><div class="ico i-gold">{IC["flag"]}</div><h3>Report and grievance</h3><p>Report a user from the app or write to our Grievance Officer. Every report is reviewed.</p></article>
+      <article class="card"><div class="ico i-gold">{IC["flag"]}</div><h3>Report and grievance</h3><p>Report a user from the app or email our support team. Every report is reviewed.</p></article>
       <article class="card"><div class="ico i-lag">{IC["lock"]}</div><h3>We never sell your data</h3><p>Your personal information is not sold or rented to anyone. It is shared only with the providers that run the service.</p></article>
       <article class="card"><div class="ico i-lilac">{IC["trash"]}</div><h3>Your data, your choice</h3><p>Ask for a copy of your data, correct it, or delete your account by emailing our support team.</p></article>
     </div>
@@ -397,7 +396,7 @@ def legal(txt, fname, page_title, short, desc, search):
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "index.html").write_text(index(), encoding="utf-8")
 n1 = legal("privacy.txt", "privacy-policy.html", "Privacy Policy", "Privacy Policy",
-      "How EmoTalker, operated by Soft Code IT Services, collects, uses, stores and protects your personal information.",
+      "How EmoTalker collects, uses, stores and protects your personal information.",
       "The EmoTalker privacy policy, explaining what personal, call, payment and device information the calling app collects and how it is used, shared, kept and protected. A long legal document with a contents list, set on a dark plum page.")
 n2 = legal("terms.txt", "terms.html", "Terms and Conditions", "Terms and Conditions",
       "The terms that govern your use of the EmoTalker website and mobile apps, including coins, wallet, conduct and accounts.",
