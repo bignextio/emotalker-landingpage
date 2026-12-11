@@ -114,7 +114,7 @@ def footer(home):
   </div>
   <div class="foot-bot">
     <span>© 2026 EmoTalker. All rights reserved.</span>
-    <span>Made in Bengaluru, India</span>
+    <span>❤ Made with Love in Bengaluru, India 🇮🇳✨</span>
   </div>
 </footer>
 <script src="assets/site.js"></script>
