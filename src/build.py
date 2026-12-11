@@ -28,8 +28,8 @@ IC = {
   "apple": svg('<path fill="#fff" d="M17.6 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM15 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/>', extra=''),
 }
 
-EMAIL = "cooltalk2025@gmail.com"
-PHONE = "+91 8590584464"
+EMAIL = "info@bignext.io"
+PHONE = "+91 74066 66369"
 
 def head(title, desc, search):
     return f'''<!DOCTYPE html>
@@ -108,15 +108,15 @@ def footer(home):
       <h4>Contact</h4>
       <ul class="ct">
         <li>Email<br><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li>Phone<br><a href="tel:+918590584464">{PHONE}</a></li>
+        <li>Phone<br><a href="tel:+917406666369">{PHONE}</a></li>
         <li>Grievance Officer<br><span style="color:var(--cream);font-weight:700">Najmal K</span></li>
       </ul>
-      <address style="margin-top:14px">Soft Code IT Services,<br>104-Q Ward:14, 2nd Floor, Sahara Centre,<br>Opposite Polly Quarters, Calicut Road,<br>Perinthalmanna, Angadipuram, Kerala – 679321.</address>
+      <address style="margin-top:14px">Soft Code IT Services,<br>Krishna Amma Raju Layout Doraisani-Palya,<br>5, Rose Garden Rd, Krishnaraju Layout,<br>JP Nagar 7th Phase, J. P. Nagar,<br>Bengaluru, Karnataka 560076.</address>
     </div>
   </div>
   <div class="foot-bot">
     <span>© 2026 EmoTalker. All rights reserved.</span>
-    <span>Made in Kerala, India</span>
+    <span>Made in Bengaluru, India</span>
   </div>
 </footer>
 <script src="assets/site.js"></script>
@@ -145,7 +145,7 @@ LANGS = [("മലയാളം","Malayalam","Noto Sans Malayalam"),("தமிழ
 
 FAQ = [
   ("What is EmoTalker?",
-   "EmoTalker is an app for real-time audio and video calls with hosts who speak Indian languages. You top up your wallet with coins and use them for calls. EmoTalker is owned and operated by Soft Code IT Services, Kerala."),
+   "EmoTalker is an app for real-time audio and video calls with hosts who speak Indian languages. You top up your wallet with coins and use them for calls. EmoTalker is owned and operated by Soft Code IT Services, Bengaluru."),
   ("How are calls charged?",
    "Calls are paid with coins from your EmoTalker wallet. The coin charges and usage rates for audio and video calls are shown in the app, and coin deductions depend on the service you use. Your wallet keeps a full history of credits and deductions."),
   ("How do I buy coins?",
@@ -176,7 +176,7 @@ def index():
       <ul class="hero-points">
         <li>{IC["check"]}Pay only with coins you add</li>
         <li>{IC["check"]}Calls are never recorded</li>
-        <li>{IC["check"]}Support from Kerala</li>
+        <li>{IC["check"]}Support from Bengaluru</li>
       </ul>
     </div>
     <div class="stage" aria-label="Preview of the EmoTalker app home screen">
@@ -317,7 +317,7 @@ def linkify(s):
         return f'<a href="{path}">{u}</a>{trail}'
     s = re.sub(r"https://emotalker\.com[^\s)]*", url, s)
     s = s.replace(EMAIL, f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
-    s = s.replace("+91 8590584464", '<a href="tel:+918590584464">+91 8590584464</a>')
+    s = s.replace(PHONE, f'<a href="tel:+917406666369">{PHONE}</a>')
     return s
 
 KV = re.compile(r"^(Company|Brand|Grievance Officer|Email|Refund Support Email|Website|Phone|Business Address):")
@@ -364,7 +364,7 @@ def legal(txt, fname, page_title, short, desc, search):
                         i += 1
                         while i < len(L):
                             addr.append(esc(L[i])); i += 1
-                            if addr[-1].endswith("679321."): break
+                            if addr[-1].endswith("560076."): break
                         continue
                     k, v = L[i].split(":", 1)
                     rows.append(f"<p><strong>{esc(k)}:</strong> {linkify(v.strip())}</p>"); i += 1
