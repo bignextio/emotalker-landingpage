@@ -83,7 +83,7 @@ def footer(home):
     <div>
       <img class="fl" src="assets/img/emotalker-logo-horizontal-dark.svg" alt="EmoTalker" width="210" height="36">
       <p><strong style="color:var(--cream)">Someone to talk to, anytime.</strong> Audio and video calls with friendly hosts who speak your language.</p>
-      <p style="margin-top:14px">By <strong style="color:var(--cream)">BigNext Technologies</strong></p>
+      <p class="by">By <img src="assets/img/bignext-logo-light.png" alt="BigNext Technologies" width="150" height="40"></p>
     </div>
     <nav aria-label="Explore">
       <h4>Explore</h4>

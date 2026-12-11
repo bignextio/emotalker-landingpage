@@ -286,3 +286,5 @@ img,svg{display:block;max-width:100%}
   .any,.orbit,.lav b,.wave i{animation:none}
   .rot span{animation:none}.rot span:first-child{opacity:1;transform:none}
 }
+.foot .by{display:flex;align-items:center;gap:12px;margin-top:20px;font-weight:700;color:var(--mute)}
+.foot .by img{height:40px;width:auto}
