@@ -33,4 +33,14 @@
     }, { rootMargin: '-20% 0px -70% 0px' });
     document.querySelectorAll('.doc section[id]').forEach(s => tocObserver.observe(s));
   }
+
+  // Live call timer on the hero card
+  const timer = document.querySelector('.timer');
+  if (timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let t = 252;
+    setInterval(() => {
+      t++;
+      timer.textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+    }, 1000);
+  }
 }

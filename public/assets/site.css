@@ -253,3 +253,36 @@ img,svg{display:block;max-width:100%}
 .mobile-toc summary{cursor:pointer;font-weight:800;padding:14px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
 .mobile-toc ol{margin:10px 0 0;padding-left:22px;display:grid;gap:4px}
 .mobile-toc a{color:var(--soft);text-decoration:none;display:block;padding:4px 0}
+
+/* "anytime" animation: day-night orbit around the phone, rotating moments, a live call */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.any{background-size:200% 100%;animation:shine 6s ease-in-out infinite}
+@keyframes shine{50%{background-position:100% 0}}
+.when{display:flex;flex-wrap:wrap;column-gap:.3em;align-items:flex-start;margin-top:18px;font:700 clamp(20px,2.2vw,26px)/1.25 "Baloo 2",system-ui,sans-serif;color:var(--soft)}
+.rot{display:inline-grid;vertical-align:top;overflow:hidden;height:1.25em}
+.rot span{grid-area:1/1;color:var(--cream);white-space:nowrap;opacity:0;transform:translateY(100%);animation:rot 12s cubic-bezier(.2,.7,.2,1) infinite}
+.rot span:nth-child(2){animation-delay:3s}.rot span:nth-child(3){animation-delay:6s}.rot span:nth-child(4){animation-delay:9s}
+@keyframes rot{0%{opacity:0;transform:translateY(100%)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-100%)}}
+.orbit{position:absolute;width:min(560px,112%);aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,243,232,.14);animation:spin 36s linear infinite;animation-delay:-6s}
+.orbit .sun,.orbit .moon{position:absolute;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%}
+.orbit .sun{top:-17px;background:radial-gradient(circle at 40% 38%,#FFF3C4,#FFB020 60%,#F08A00);box-shadow:0 0 24px 6px rgba(255,176,32,.55)}
+.orbit .moon{bottom:-17px;background:transparent;box-shadow:inset -9px -3px 0 0 #FFF3E8;filter:drop-shadow(0 0 10px rgba(255,243,232,.5));transform:rotate(200deg)}
+.orbit i{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF3E8;opacity:.7;box-shadow:0 0 8px #fff}
+.orbit i:nth-of-type(1){left:9%;top:26%}.orbit i:nth-of-type(2){right:7%;top:70%;width:4px;height:4px}.orbit i:nth-of-type(3){left:22%;bottom:8%;width:3px;height:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.livecall{padding:10px 16px 10px 10px}
+.lav{position:relative;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#FFB020,#FF4D6D);color:#fff;font:800 17px "Baloo 2",sans-serif;flex:none}
+.lav b{position:absolute;inset:-4px;border-radius:15px;border:2px solid var(--lag);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{opacity:.9;transform:scale(.92)}to{opacity:0;transform:scale(1.25)}}
+.livecall small{display:flex;align-items:center;gap:8px}
+.wave{display:inline-flex;align-items:center;gap:2px;height:14px}
+.wave i{width:3px;height:100%;border-radius:2px;background:var(--lag);transform-origin:center;animation:eq 1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:-.2s}.wave i:nth-child(3){animation-delay:-.45s}.wave i:nth-child(4){animation-delay:-.7s}.wave i:nth-child(5){animation-delay:-.35s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.timer{font-variant-numeric:tabular-nums;color:#9FF0E5;font-weight:700}
+@media(max-width:860px){.orbit{width:min(520px,100%)}}
+@media(max-width:520px){.orbit{width:min(400px,104%)}.orbit .sun,.orbit .moon{width:26px;height:26px;margin-left:-13px}.orbit .sun{top:-13px}.orbit .moon{bottom:-13px}}
+@media(prefers-reduced-motion:reduce){
+  .any,.orbit,.lav b,.wave i{animation:none}
+  .rot span{animation:none}.rot span:first-child{opacity:1;transform:none}
+}

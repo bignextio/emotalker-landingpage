@@ -167,7 +167,8 @@ def index():
   <div class="wrap">
     <div>
       <span class="pill"><span class="dot"></span>Hosts online now, in your language</span>
-      <h1>Someone to talk to, <span class="grad-text">anytime.</span></h1>
+      <h1>Someone to talk to, <span class="grad-text any">anytime.</span></h1>
+      <p class="when"><span>Someone's here</span><span class="rot" aria-hidden="true"><span>at 2 AM.</span><span>on your lunch break.</span><span>after a long day.</span><span>on a quiet Sunday.</span></span><span class="sr">at 2 AM, on your lunch break, after a long day, on a quiet Sunday.</span></p>
       <p class="lede">EmoTalker connects you to friendly hosts over audio and video calls, in Malayalam, Tamil, Telugu, Hindi and more. Add coins, pick someone who is online, and start talking.</p>
       {stores()}
       <p class="soon">The Android and iOS apps are launching soon.</p>
@@ -178,6 +179,7 @@ def index():
       </ul>
     </div>
     <div class="stage" aria-label="Preview of the EmoTalker app home screen">
+      <div class="orbit" aria-hidden="true"><span class="sun"></span><span class="moon"></span><i></i><i></i><i></i></div>
       <div class="halo"></div>
       <div class="phone"><div class="screen">
         <div class="sb"><span>9:41</span><i></i><span>5G</span></div>
@@ -189,7 +191,7 @@ def index():
       </div></div>
       <div class="float f1"><span class="ic i-lag">{IC["lang"]}</span><span>മലയാളം<small>Your language</small></span></div>
       <div class="float f2"><span class="ic i-gold">{IC["coin"]}</span><span>Coins<small>Pay per minute</small></span></div>
-      <div class="float f3"><span class="ic i-rose">{IC["video"]}</span><span>Video call<small>Face to face</small></span></div>
+      <div class="float f3 livecall"><span class="lav">A<b></b></span><span>Talking to Anjali<small><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="timer">04:12</span></small></span></div>
       <p class="mock-note">App preview. Names are illustrative.</p>
     </div>
   </div>
