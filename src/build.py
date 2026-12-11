@@ -54,7 +54,6 @@ def head(title, desc, search):
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 '''
 
 def nav(home):

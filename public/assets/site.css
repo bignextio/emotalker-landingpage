@@ -27,8 +27,6 @@ img,svg{display:block;max-width:100%}
 .sec-head{max-width:720px;margin-bottom:clamp(28px,4vw,48px)}
 .sec-head p{margin-top:14px}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.skip{position:absolute;left:-999px;top:8px;background:var(--cream);color:var(--deep);padding:10px 14px;border-radius:10px;z-index:99}
-.skip:focus{left:8px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
 
 /* buttons */
