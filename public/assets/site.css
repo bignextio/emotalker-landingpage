@@ -287,4 +287,13 @@ img,svg{display:block;max-width:100%}
   .rot span{animation:none}.rot span:first-child{opacity:1;transform:none}
 }
 .foot .by{display:flex;align-items:center;gap:12px;margin-top:20px;font-weight:700;color:var(--mute)}
-.foot .by img{height:40px;width:auto}
+.foot .by img{height:26px;width:auto}
+
+/* Phones: keep the animation visible (narrower phone so the sun and moon clear its edges, live call card under it) */
+@media(max-width:520px){
+  .stage{display:grid;padding:28px 0 64px}
+  .phone{width:min(268px,76vw)}
+  .orbit{width:min(392px,112%)}
+  .float.livecall{display:flex;left:50%;right:auto;top:auto;bottom:4px;width:232px;margin-left:-116px;z-index:2}
+  .mock-note{bottom:-22px}
+}
