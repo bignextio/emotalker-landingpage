@@ -3,7 +3,7 @@ Effective Date: December 11, 2026
 Last Updated: December 11, 2026
 1. Introduction
 This Refund Policy applies to all purchases and payments made through the EmoTalker website (https://emotalker.com), Android application, iOS application and associated services (collectively referred to as the "Platform").
-EmoTalker is owned and operated by Soft Code IT Services.
+EmoTalker is owned and operated by BigNext Technologies.
 This policy explains the conditions under which users may request refunds for coin packages, wallet purchases and other paid services offered through the Platform.
 By making a purchase through EmoTalker, you acknowledge that you have read and agreed to this Refund Policy.
 2. Coin Packages and Digital Purchases
@@ -76,19 +76,19 @@ If you notice an incorrect or unauthorized charge, please contact our support te
 We encourage users to contact us before initiating a payment dispute so that we can investigate and attempt to resolve the issue.
 Nothing in this section restricts your statutory rights or your ability to raise a legitimate payment dispute with your bank or payment provider.
 11. Changes to This Refund Policy
-Soft Code IT Services reserves the right to modify or update this Refund Policy from time to time.
+BigNext Technologies reserves the right to modify or update this Refund Policy from time to time.
 Any revised policy will be published on:
 https://emotalker.com/refund.html
 Users are encouraged to review this page periodically.
 12. Contact Information
 For refund requests, payment-related issues or other assistance, please contact:
 Brand: EmoTalker
-Company: Soft Code IT Services
+Company: BigNext Technologies
 Website: https://emotalker.com
 Refund Support Email: info@bignext.io
 Phone: +91 74066 66369
 Business Address:
-Soft Code IT Services,
+BigNext Technologies,
 Krishna Amma Raju Layout Doraisani-Palya,
 5, Rose Garden Rd, Krishnaraju Layout,
 JP Nagar 7th Phase, J. P. Nagar,

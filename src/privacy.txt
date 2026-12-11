@@ -3,7 +3,7 @@ Effective Date: December 11, 2026
 Last Updated: December 11, 2026
 1. Introduction
 This Privacy Policy applies to all users who access or use EmoTalker through its official website (https://emotalker.com), mobile applications (Android and iOS), and any associated services, features or platforms (collectively referred to as the "Platform").
-EmoTalker is owned and operated by Soft Code IT Services.
+EmoTalker is owned and operated by BigNext Technologies.
 This Privacy Policy explains how we collect, use, store, process, disclose and protect users' personal information when they access our website, mobile applications or associated services.
 By accessing, registering or using any part of the EmoTalker Platform, you acknowledge that you have read and understood this Privacy Policy.
 This policy is intended to comply with applicable Indian data protection and information technology laws and regulations.
@@ -93,7 +93,7 @@ These providers may process information only as necessary to deliver their servi
 4.2 Legal Requirements
 We may disclose information when required by applicable law, court orders, government authorities or lawful regulatory requests.
 4.3 Security and Fraud Prevention
-We may disclose relevant information when necessary to investigate fraud, prevent misuse, address security incidents or protect the rights, property and safety of EmoTalker, Soft Code IT Services, our users or the public.
+We may disclose relevant information when necessary to investigate fraud, prevent misuse, address security incidents or protect the rights, property and safety of EmoTalker, BigNext Technologies, our users or the public.
 5. Audio and Video Calling Privacy
 EmoTalker offers real-time audio and video calling functionality.
 When using these services:
@@ -161,13 +161,13 @@ Email: info@bignext.io
 We will review complaints and take appropriate action in accordance with applicable laws.
 14. Ownership and Contact Information
 EmoTalker, including its website and mobile applications, is owned and operated by:
-Company: Soft Code IT Services
+Company: BigNext Technologies
 Brand: EmoTalker
 Website: https://emotalker.com
 Email: info@bignext.io
 Phone: +91 74066 66369
 Business Address:
-Soft Code IT Services,
+BigNext Technologies,
 Krishna Amma Raju Layout Doraisani-Palya,
 5, Rose Garden Rd, Krishnaraju Layout,
 JP Nagar 7th Phase, J. P. Nagar,
