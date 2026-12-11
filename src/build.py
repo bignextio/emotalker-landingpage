@@ -31,6 +31,11 @@ IC = {
 EMAIL = "info@bignext.io"
 PHONE = "+91 74066 66369"
 
+def asset_v(name):
+    """Short content hash so browsers and CDNs fetch fresh CSS/JS after every change."""
+    import hashlib
+    return hashlib.sha1((OUT / "assets" / name).read_bytes()).hexdigest()[:10]
+
 def head(title, desc, search):
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -51,7 +56,7 @@ def head(title, desc, search):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@600&family=Noto+Sans+Tamil:wght@600&family=Noto+Sans+Telugu:wght@600&family=Noto+Sans+Kannada:wght@600&family=Noto+Sans+Devanagari:wght@600&family=Noto+Sans+Bengali:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v={asset_v('site.css')}">
 </head>
 <body>
 '''
@@ -117,7 +122,7 @@ def footer(home):
     <span>❤ Made with Love in Bengaluru, India 🇮🇳✨</span>
   </div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v={asset_v('site.js')}"></script>
 </body>
 </html>
 '''
