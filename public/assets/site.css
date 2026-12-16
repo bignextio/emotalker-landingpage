@@ -318,4 +318,7 @@ img,svg{display:block;max-width:100%}
 .del-msg:empty{display:none}
 .del-msg.err{color:#FF8FA3}.del-msg.ok{color:#8FEADF}
 .del-done h3{color:#8FEADF;margin-top:0}
-.del-done:focus{outline:none}
+.del-done:focus,.del-fallback:focus{outline:none}
+.del-fallback h3{margin-top:0;color:#FFD27A}
+.del-fallback .btn{margin-top:4px}
+.del a.btn-primary{color:#fff;text-decoration:none}

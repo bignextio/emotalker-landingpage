@@ -350,8 +350,15 @@ def delete_form():
     <h3>Your account has been deleted</h3>
     <p>You've been signed out everywhere and your profile has been removed from EmoTalker. We've sent a confirmation to your email. Records we have to keep are listed below.</p>
   </div>
+  <div class="del-step del-fallback" data-step="fallback" hidden tabindex="-1">
+    <h3>Email us to delete your account</h3>
+    <p>Our online deletion form isn't available right now. Send us an email from your registered email address and we'll delete your account within 30 days.</p>
+    <a class="btn btn-primary" data-mailto href="mailto:{EMAIL}?subject=Delete%20my%20EmoTalker%20account">Email {EMAIL}</a>
+    <p class="del-links">Subject: "Delete my EmoTalker account". Include the phone number you signed up with.</p>
+  </div>
   <p class="del-msg" role="status" aria-live="polite"></p>
 </div>
+<noscript><p>Or email <a href="mailto:{EMAIL}?subject=Delete%20my%20EmoTalker%20account">{EMAIL}</a> from your registered email address with the subject "Delete my EmoTalker account".</p></noscript>
 <script src="assets/delete-account.js?v={asset_v('delete-account.js')}" defer></script>'''
 
 KV = re.compile(r"^(Company|Brand|Grievance Officer|Email|Refund Support Email|Website|Phone|Business Address):")

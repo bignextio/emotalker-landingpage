@@ -5,15 +5,15 @@
   if (box) {
     const API = box.dataset.api.replace(/\/$/, '');
     const step = n => box.querySelector(`[data-step="${n}"]`);
-    const fEmail = step('email'), fOtp = step('otp'), done = step('done');
+    const fEmail = step('email'), fOtp = step('otp'), done = step('done'), fb = step('fallback');
     const msg = box.querySelector('.del-msg');
     const resend = box.querySelector('[data-resend]');
     let email = '', cooldown = 0, timer = null;
 
     const say = (text, kind = '') => { msg.textContent = text; msg.className = 'del-msg ' + kind; };
     const show = n => {
-      [fEmail, fOtp, done].forEach(el => { el.hidden = el !== step(n); });
-      const focusEl = n === 'done' ? done : step(n).querySelector('input');
+      [fEmail, fOtp, done, fb].forEach(el => { el.hidden = el !== step(n); });
+      const focusEl = (n === 'done' || n === 'fallback') ? step(n) : step(n).querySelector('input');
       focusEl && focusEl.focus();
     };
     const busy = (form, on, label) => {
@@ -49,10 +49,17 @@
       tick(); timer = setInterval(tick, 1000);
     }
 
+    // If the deletion API can't be reached (not live yet, down, blocked), fall back to email.
+    function fallback() {
+      clearInterval(timer); say('');
+      const body = `Please delete my EmoTalker account.\n\nRegistered email: ${email || ''}\nPhone number: \n`;
+      fb.querySelector('[data-mailto]').href = `mailto:info@bignext.io?subject=${encodeURIComponent('Delete my EmoTalker account')}&body=${encodeURIComponent(body)}`;
+      show('fallback');
+    }
+
     function common(res) {
+      if (res.status === 0 || res.status === 404 || res.status === 405 || res.status >= 500) { fallback(); return true; }
       if (res.status === 429) { say(`Too many attempts. Please try again in ${wait(res.retry || 900)}.`, 'err'); return true; }
-      if (res.status === 0) { say('We couldn\'t reach EmoTalker. Check your connection and try again.', 'err'); return true; }
-      if (res.status >= 500) { say('Something went wrong on our side. Please try again in a few minutes, or email info@bignext.io.', 'err'); return true; }
       return false;
     }
 
