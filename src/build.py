@@ -30,7 +30,7 @@ IC = {
 
 EMAIL = "info@bignext.io"
 # Backend (Talkbee-backend) origin, without a path. The page calls {API_BASE}/api/v1/account-deletion/...
-API_BASE = "https://api.emotalker.com"  # TODO: set to the real backend host
+API_BASE = "https://api.emotalker.com"
 PHONE = "+91 74066 66369"
 
 def asset_v(name):
