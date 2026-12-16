@@ -29,6 +29,8 @@ IC = {
 }
 
 EMAIL = "info@bignext.io"
+# Backend that sends the deletion code and deletes the account. TODO: set to the real API host before going live.
+API_BASE = "https://api.emotalker.com"
 PHONE = "+91 74066 66369"
 
 def asset_v(name):
@@ -106,6 +108,9 @@ def footer(home):
         <li><a href="privacy-policy.html">Privacy Policy</a></li>
         <li><a href="terms.html">Terms and Conditions</a></li>
         <li><a href="refund.html">Refund Policy</a></li>
+        <li><a href="community-guidelines.html">Community Guidelines</a></li>
+        <li><a href="child-safety.html">Child Safety Standards</a></li>
+        <li><a href="delete-account.html">Delete your account</a></li>
       </ul>
     </nav>
     <div>
@@ -325,6 +330,37 @@ def linkify(s):
     s = s.replace(PHONE, f'<a href="tel:+917406666369">{PHONE}</a>')
     return s
 
+def delete_form():
+    """Two-step email + one-time-code form; assets/delete-account.js talks to the backend."""
+    return f'''<div class="del" id="delete-form" data-api="{API_BASE}">
+  <form class="del-step" data-step="email" novalidate>
+    <label for="del-email">Registered email address</label>
+    <input id="del-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@example.com">
+    <button class="btn btn-primary" type="submit">Send code</button>
+  </form>
+  <form class="del-step" data-step="otp" hidden novalidate>
+    <p class="del-note">If an EmoTalker account uses <b data-email></b>, we've sent a 6-digit code to it. The code expires in 10 minutes. Check your spam folder too.</p>
+    <label for="del-otp">6-digit code</label>
+    <input id="del-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{{6}}" maxlength="6" required placeholder="000000">
+    <label class="del-check"><input type="checkbox" name="ack" required> I understand that my account and any unused coins can't be restored.</label>
+    <button class="btn btn-danger" type="submit">Delete my account</button>
+    <p class="del-links"><button type="button" class="link" data-resend>Resend code</button> · <button type="button" class="link" data-restart>Use a different email</button></p>
+  </form>
+  <div class="del-step del-done" data-step="done" hidden tabindex="-1">
+    <h3>Your account has been deleted</h3>
+    <p>You've been signed out everywhere and your profile has been removed from EmoTalker. We've sent a confirmation to your email. Records we have to keep are listed below.</p>
+  </div>
+  <div class="del-step del-fallback" data-step="fallback" hidden tabindex="-1">
+    <h3>Email us to delete your account</h3>
+    <p>Our online deletion form isn't available right now. Send us an email from your registered email address and we'll delete your account within 30 days.</p>
+    <a class="btn btn-primary" data-mailto href="mailto:{EMAIL}?subject=Delete%20my%20EmoTalker%20account">Email {EMAIL}</a>
+    <p class="del-links">Subject: "Delete my EmoTalker account". Include the phone number you signed up with.</p>
+  </div>
+  <p class="del-msg" role="status" aria-live="polite"></p>
+</div>
+<noscript><p>Or email <a href="mailto:{EMAIL}?subject=Delete%20my%20EmoTalker%20account">{EMAIL}</a> from your registered email address with the subject "Delete my EmoTalker account".</p></noscript>
+<script src="assets/delete-account.js?v={asset_v('delete-account.js')}" defer></script>'''
+
 KV = re.compile(r"^(Company|Brand|Grievance Officer|Email|Refund Support Email|Website|Phone|Business Address):")
 def slug(t): return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
@@ -348,6 +384,8 @@ def legal(txt, fname, page_title, short, desc, search):
         parts, i, L = [], 0, s["lines"]
         while i < len(L):
             l = L[i]
+            if l == "[[DELETE_FORM]]":
+                parts.append(delete_form()); i += 1; continue
             if l.startswith("©"):
                 copy = l; i += 1; continue
             if re.match(r"^\d+\.\d+ ", l):
@@ -411,4 +449,13 @@ n2 = legal("terms.txt", "terms.html", "Terms and Conditions", "Terms and Conditi
 n3 = legal("refund.txt", "refund.html", "Refund Policy", "Refund Policy",
       "When and how you can request a refund for EmoTalker coin packages and other payments.",
       "The EmoTalker refund policy for coin packages and payments: which cases qualify for a refund, what is non-refundable, how to request one and how long it takes. A legal document with a contents list.")
-print("lines rendered", n1, n2, n3)
+n4 = legal("community-guidelines.txt", "community-guidelines.html", "Community Guidelines", "Community Guidelines",
+      "The rules for respectful, safe conversations on EmoTalker, and how to report or block someone.",
+      "EmoTalker community guidelines for users and hosts: adults only, respect, no sexual content or dating, keep contact details and payments inside the app, privacy, safety, report and block. A policy page with a contents list.")
+n5 = legal("child-safety.txt", "child-safety.html", "Child Safety Standards", "Child Safety Standards",
+      "EmoTalker's standards against child sexual abuse and exploitation, and how to report a concern.",
+      "EmoTalker child safety standards: adults-only app, zero tolerance for child sexual abuse and exploitation, how to report in the app or by email, how reports are handled and the child safety contact. A policy page.")
+n6 = legal("delete-account.txt", "delete-account.html", "Delete Your Account", "Delete your account",
+      "How to delete your EmoTalker account and data, in the app or by email, and what we keep.",
+      "How to delete an EmoTalker account: steps in the app, how to ask by email without the app, what data is deleted, what is kept and for how long, and the contact address. A help page.")
+print("lines rendered", n1, n2, n3, n4, n5, n6)

@@ -1,6 +1,6 @@
 # EmoTalker landing page
 
-Marketing website for **EmoTalker – Someone to Talk to, Anytime.** EmoTalker is owned and operated by Soft Code IT Services.
+Marketing website for **EmoTalker – Someone to Talk to, Anytime.** EmoTalker is owned and operated by BigNext Technologies.
 
 | Page | File |
 | --- | --- |
