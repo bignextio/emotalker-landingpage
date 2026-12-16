@@ -29,7 +29,7 @@ IC = {
 }
 
 EMAIL = "info@bignext.io"
-# Backend that sends the deletion code and deletes the account. TODO: set to the real API host before going live.
+# Backend (Talkbee-backend) origin, without a path. The page calls {API_BASE}/api/v1/account-deletion/...
 API_BASE = "https://api.emotalker.com"
 PHONE = "+91 74066 66369"
 
@@ -342,13 +342,13 @@ def delete_form():
     <p class="del-note">If an EmoTalker account uses <b data-email></b>, we've sent a 6-digit code to it. The code expires in 10 minutes. Check your spam folder too.</p>
     <label for="del-otp">6-digit code</label>
     <input id="del-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{{6}}" maxlength="6" required placeholder="000000">
-    <label class="del-check"><input type="checkbox" name="ack" required> I understand that my account and any unused coins can't be restored.</label>
+    <label class="del-check"><input type="checkbox" name="ack" required> I understand my account will be deleted after 30 days unless I sign in again, and unused coins can't be refunded.</label>
     <button class="btn btn-danger" type="submit">Delete my account</button>
     <p class="del-links"><button type="button" class="link" data-resend>Resend code</button> · <button type="button" class="link" data-restart>Use a different email</button></p>
   </form>
   <div class="del-step del-done" data-step="done" hidden tabindex="-1">
-    <h3>Your account has been deleted</h3>
-    <p>You've been signed out everywhere and your profile has been removed from EmoTalker. We've sent a confirmation to your email. Records we have to keep are listed below.</p>
+    <h3>Your account has been closed</h3>
+    <p>You've been signed out everywhere and your profile is hidden. Your account will be deleted on <b data-when>in 30 days</b>. Changed your mind? Sign in to the EmoTalker app with the same Google account before then. We've sent you a confirmation email.</p>
   </div>
   <div class="del-step del-fallback" data-step="fallback" hidden tabindex="-1">
     <h3>Email us to delete your account</h3>

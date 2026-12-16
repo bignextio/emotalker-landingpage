@@ -2,7 +2,7 @@ Delete Your EmoTalker Account
 Effective Date: December 16, 2026
 Last Updated: December 16, 2026
 1. Delete Your Account Here
-You sign in to EmoTalker with your Google account. Enter that Google (Gmail) address below. We'll email you a 6-digit code to confirm it's you, then delete your account. You don't need the app.
+You sign in to EmoTalker with your Google account. Enter that Google (Gmail) address below. We'll email you a 6-digit code to confirm it's you. Your account is then closed straight away and deleted after 30 days. You don't need the app.
 [[DELETE_FORM]]
 2. Delete Your Account in the App
 You can also delete your account from inside the EmoTalker app:
@@ -10,10 +10,11 @@ You can also delete your account from inside the EmoTalker app:
 * Step 2: Go to Profile, then Settings.
 * Step 3: Tap Delete account and confirm.
 3. What Happens When You Delete Your Account
-* You are signed out on every device and can't sign in to this account again.
-* Your profile, display name, photo and bio are removed from EmoTalker. Other users can no longer find you, see you or call you.
-* We stop sending you notifications and emails, apart from one message confirming the deletion.
-* Any unused coins in your wallet are cancelled and can't be restored or refunded.
+* You are signed out on every device straight away.
+* Your profile is hidden from EmoTalker straight away. Other users can no longer find you or call you.
+* You have 30 days to change your mind: sign in to the app with the same Google account and your account is restored. After 30 days, the account is deleted for good and can't be restored.
+* We stop sending you notifications and emails, apart from messages confirming the request and the final deletion.
+* Unused coins in your wallet are lost once the account is deleted and can't be refunded.
 * If you are a host, earnings already due to you are settled under your host agreement.
 4. What We Keep, Why and for How Long
 Deleting your account removes it from the app straight away, but some records are not erased at once. We keep the records below in restricted storage. We use them only for the reasons listed, never for marketing, and they are never shown to other users.

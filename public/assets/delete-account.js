@@ -64,7 +64,7 @@
     }
 
     async function requestCode() {
-      const res = await call('/v1/account-deletion/request', { email });
+      const res = await call('/api/v1/account-deletion/request', { email });
       if (common(res)) return false;
       if (res.status === 422 || res.status === 400) { say('Please enter a valid email address.', 'err'); return false; }
       fOtp.querySelector('[data-email]').textContent = email;
@@ -93,10 +93,15 @@
       if (!fOtp.elements.ack.checked) { say('Please tick the box to confirm.', 'err'); fOtp.elements.ack.focus(); return; }
       fOtp.elements.otp.removeAttribute('aria-invalid'); say('');
       busy(fOtp, true, 'Deleting…');
-      const res = await call('/v1/account-deletion/confirm', { email, otp });
+      const res = await call('/api/v1/account-deletion/confirm', { email, code: otp, otp });
       busy(fOtp, false);
       if (common(res)) return;
-      if (res.status === 200 || res.status === 204) { clearInterval(timer); say(''); show('done'); return; }
+      if (res.status === 200 || res.status === 204) {
+        const when = res.data.scheduled_deletion_at && new Date(res.data.scheduled_deletion_at);
+        if (when && !isNaN(when)) done.querySelector('[data-when]').textContent = when.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+        clearInterval(timer); say(''); show('done'); return;
+      }
+      if (res.status === 409) { say('You\'re in a call right now. End the call, then try again.', 'err'); return; }
       if (res.status === 400 || res.status === 422) {
         const left = res.data.attempts_left;
         fOtp.elements.otp.setAttribute('aria-invalid', 'true'); fOtp.elements.otp.select();
