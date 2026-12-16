@@ -334,8 +334,8 @@ def delete_form():
     """Two-step email + one-time-code form; assets/delete-account.js talks to the backend."""
     return f'''<div class="del" id="delete-form" data-api="{API_BASE}">
   <form class="del-step" data-step="email" novalidate>
-    <label for="del-email">Registered email address</label>
-    <input id="del-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@example.com">
+    <label for="del-email">The Google (Gmail) address you sign in with</label>
+    <input id="del-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@gmail.com">
     <button class="btn btn-primary" type="submit">Send code</button>
   </form>
   <form class="del-step" data-step="otp" hidden novalidate>
@@ -352,13 +352,13 @@ def delete_form():
   </div>
   <div class="del-step del-fallback" data-step="fallback" hidden tabindex="-1">
     <h3>Email us to delete your account</h3>
-    <p>Our online deletion form isn't available right now. Send us an email from your registered email address and we'll delete your account within 30 days.</p>
+    <p>Our online deletion form isn't available right now. Send us an email from the Google (Gmail) address you use to sign in to EmoTalker, and we'll delete your account within 30 days.</p>
     <a class="btn btn-primary" data-mailto href="mailto:{EMAIL}?subject=Delete%20my%20EmoTalker%20account">Email {EMAIL}</a>
-    <p class="del-links">Subject: "Delete my EmoTalker account". Include the phone number you signed up with.</p>
+    <p class="del-links">Subject: "Delete my EmoTalker account". Sending it from that Gmail address is how we know the request is yours.</p>
   </div>
   <p class="del-msg" role="status" aria-live="polite"></p>
 </div>
-<noscript><p>Or email <a href="mailto:{EMAIL}?subject=Delete%20my%20EmoTalker%20account">{EMAIL}</a> from your registered email address with the subject "Delete my EmoTalker account".</p></noscript>
+<noscript><p>Or email <a href="mailto:{EMAIL}?subject=Delete%20my%20EmoTalker%20account">{EMAIL}</a> from the Google (Gmail) address you sign in with, with the subject "Delete my EmoTalker account".</p></noscript>
 <script src="assets/delete-account.js?v={asset_v('delete-account.js')}" defer></script>'''
 
 KV = re.compile(r"^(Company|Brand|Grievance Officer|Email|Refund Support Email|Website|Phone|Business Address):")

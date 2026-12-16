@@ -52,7 +52,7 @@
     // If the deletion API can't be reached (not live yet, down, blocked), fall back to email.
     function fallback() {
       clearInterval(timer); say('');
-      const body = `Please delete my EmoTalker account.\n\nRegistered email: ${email || ''}\nPhone number: \n`;
+      const body = `Please delete my EmoTalker account.\n\nGmail address on my EmoTalker account: ${email || ''}\nDisplay name in the app: \n`;
       fb.querySelector('[data-mailto]').href = `mailto:info@bignext.io?subject=${encodeURIComponent('Delete my EmoTalker account')}&body=${encodeURIComponent(body)}`;
       show('fallback');
     }
