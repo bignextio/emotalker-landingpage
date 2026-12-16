@@ -29,6 +29,8 @@ IC = {
 }
 
 EMAIL = "info@bignext.io"
+# Backend that sends the deletion code and deletes the account. TODO: set to the real API host before going live.
+API_BASE = "https://api.emotalker.com"
 PHONE = "+91 74066 66369"
 
 def asset_v(name):
@@ -328,6 +330,30 @@ def linkify(s):
     s = s.replace(PHONE, f'<a href="tel:+917406666369">{PHONE}</a>')
     return s
 
+def delete_form():
+    """Two-step email + one-time-code form; assets/delete-account.js talks to the backend."""
+    return f'''<div class="del" id="delete-form" data-api="{API_BASE}">
+  <form class="del-step" data-step="email" novalidate>
+    <label for="del-email">Registered email address</label>
+    <input id="del-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@example.com">
+    <button class="btn btn-primary" type="submit">Send code</button>
+  </form>
+  <form class="del-step" data-step="otp" hidden novalidate>
+    <p class="del-note">If an EmoTalker account uses <b data-email></b>, we've sent a 6-digit code to it. The code expires in 10 minutes. Check your spam folder too.</p>
+    <label for="del-otp">6-digit code</label>
+    <input id="del-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{{6}}" maxlength="6" required placeholder="000000">
+    <label class="del-check"><input type="checkbox" name="ack" required> I understand that my account and any unused coins can't be restored.</label>
+    <button class="btn btn-danger" type="submit">Delete my account</button>
+    <p class="del-links"><button type="button" class="link" data-resend>Resend code</button> · <button type="button" class="link" data-restart>Use a different email</button></p>
+  </form>
+  <div class="del-step del-done" data-step="done" hidden tabindex="-1">
+    <h3>Your account has been deleted</h3>
+    <p>You've been signed out everywhere and your profile has been removed from EmoTalker. We've sent a confirmation to your email. Records we have to keep are listed below.</p>
+  </div>
+  <p class="del-msg" role="status" aria-live="polite"></p>
+</div>
+<script src="assets/delete-account.js?v={asset_v('delete-account.js')}" defer></script>'''
+
 KV = re.compile(r"^(Company|Brand|Grievance Officer|Email|Refund Support Email|Website|Phone|Business Address):")
 def slug(t): return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
@@ -351,6 +377,8 @@ def legal(txt, fname, page_title, short, desc, search):
         parts, i, L = [], 0, s["lines"]
         while i < len(L):
             l = L[i]
+            if l == "[[DELETE_FORM]]":
+                parts.append(delete_form()); i += 1; continue
             if l.startswith("©"):
                 copy = l; i += 1; continue
             if re.match(r"^\d+\.\d+ ", l):

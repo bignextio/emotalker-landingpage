@@ -1,28 +1,29 @@
 Delete Your EmoTalker Account
 Effective Date: December 16, 2026
 Last Updated: December 16, 2026
-1. Delete Your Account in the App
-You can delete your EmoTalker account at any time from inside the app:
+1. Delete Your Account Here
+Enter the email address you registered with. We'll email you a 6-digit code to confirm it's you, then delete your account. You don't need the app.
+[[DELETE_FORM]]
+2. Delete Your Account in the App
+You can also delete your account from inside the EmoTalker app:
 * Step 1: Open the EmoTalker app and sign in.
 * Step 2: Go to Profile, then Settings.
-* Step 3: Tap Delete account.
-* Step 4: Read the summary of what will be deleted and confirm.
-Your profile is hidden from other users straight away, and you are signed out of every device.
-2. Delete Your Account Without the App
-If you no longer have the app installed or cannot sign in, email info@bignext.io from your registered email address with the subject "Delete my EmoTalker account". Include the phone number or email address you used to sign up. We may ask you to confirm the request before we act on it.
-3. What We Delete
-* Your profile, display name, profile photo and language preferences.
-* Your login details and device notification tokens.
-* Your call history as shown in the app, favourites and settings.
-* Any unused coins in your wallet. Unused coins cannot be restored after your account is deleted.
-4. What We Keep and for How Long
-Some records must be kept even after your account is deleted, as explained in our Privacy Policy (https://emotalker.com/privacy-policy.html). They are:
-* Payment and wallet transaction records, kept for the period required by Indian tax and accounting laws.
-* Records of reports, blocks and safety investigations, kept for as long as needed to protect other users and meet legal obligations.
-* Information we are required to keep by law or by a valid order from a court or authority.
-These records are kept securely, are not used for any other purpose and are deleted or anonymised when they are no longer needed.
-5. How Long It Takes
-We complete deletion requests within 30 days. If you change your mind, contact us within 7 days of your request and we will try to restore your account.
+* Step 3: Tap Delete account and confirm.
+3. What Happens When You Delete Your Account
+* You are signed out on every device and can't sign in to this account again.
+* Your profile, display name, photo and bio are removed from EmoTalker. Other users can no longer find you, see you or call you.
+* We stop sending you notifications and emails, apart from one message confirming the deletion.
+* Any unused coins in your wallet are cancelled and can't be restored or refunded.
+* If you are a host, earnings already due to you are settled under your host agreement.
+4. What We Keep, Why and for How Long
+Deleting your account removes it from the app straight away, but some records are not erased at once. We keep the records below in restricted storage. We use them only for the reasons listed, never for marketing, and they are never shown to other users.
+* Account details (name, phone number, email address, date of birth, account ID, and sign-up and deletion dates): kept for 3 years after deletion, to deal with legal claims and disputes, prevent fraud, stop banned users from signing up again, and answer lawful requests from authorities.
+* Call records (who called whom, the date, time and duration of each call, never the audio or video, which we don't record), reports, blocks and moderation decisions: kept for 3 years after deletion, for the same reasons.
+* Payment, coin purchase and wallet transaction records: kept for 8 years, as required by Indian tax and accounting laws.
+* Security and technical logs (IP addresses, device details, and sign-in and deletion activity): kept for 3 years after deletion, to investigate fraud and security incidents and to meet the log-keeping rules that apply to us in India.
+When a period ends, we delete or anonymise the records. If a record is needed for an ongoing legal case, investigation or dispute, we keep it until that is resolved. Read more in our Privacy Policy (https://emotalker.com/privacy-policy.html).
+5. If You Can't Use This Page
+If you no longer have access to your registered email, write to info@bignext.io with the subject "Delete my EmoTalker account" and include the phone number you signed up with. We'll check that the request comes from you before we act on it, and complete it within 30 days.
 6. Contact
 For any question about your data or account deletion, email info@bignext.io or call +91 74066 66369.
 © 2026 EmoTalker. All rights reserved.
