@@ -106,6 +106,9 @@ def footer(home):
         <li><a href="privacy-policy.html">Privacy Policy</a></li>
         <li><a href="terms.html">Terms and Conditions</a></li>
         <li><a href="refund.html">Refund Policy</a></li>
+        <li><a href="community-guidelines.html">Community Guidelines</a></li>
+        <li><a href="child-safety.html">Child Safety Standards</a></li>
+        <li><a href="delete-account.html">Delete your account</a></li>
       </ul>
     </nav>
     <div>
@@ -411,4 +414,13 @@ n2 = legal("terms.txt", "terms.html", "Terms and Conditions", "Terms and Conditi
 n3 = legal("refund.txt", "refund.html", "Refund Policy", "Refund Policy",
       "When and how you can request a refund for EmoTalker coin packages and other payments.",
       "The EmoTalker refund policy for coin packages and payments: which cases qualify for a refund, what is non-refundable, how to request one and how long it takes. A legal document with a contents list.")
-print("lines rendered", n1, n2, n3)
+n4 = legal("community-guidelines.txt", "community-guidelines.html", "Community Guidelines", "Community Guidelines",
+      "The rules for respectful, safe conversations on EmoTalker, and how to report or block someone.",
+      "EmoTalker community guidelines for users and hosts: adults only, respect, no sexual content or dating, keep contact details and payments inside the app, privacy, safety, report and block. A policy page with a contents list.")
+n5 = legal("child-safety.txt", "child-safety.html", "Child Safety Standards", "Child Safety Standards",
+      "EmoTalker's standards against child sexual abuse and exploitation, and how to report a concern.",
+      "EmoTalker child safety standards: adults-only app, zero tolerance for child sexual abuse and exploitation, how to report in the app or by email, how reports are handled and the child safety contact. A policy page.")
+n6 = legal("delete-account.txt", "delete-account.html", "Delete Your Account", "Delete your account",
+      "How to delete your EmoTalker account and data, in the app or by email, and what we keep.",
+      "How to delete an EmoTalker account: steps in the app, how to ask by email without the app, what data is deleted, what is kept and for how long, and the contact address. A help page.")
+print("lines rendered", n1, n2, n3, n4, n5, n6)

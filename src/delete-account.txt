@@ -1,0 +1,28 @@
+Delete Your EmoTalker Account
+Effective Date: December 16, 2026
+Last Updated: December 16, 2026
+1. Delete Your Account in the App
+You can delete your EmoTalker account at any time from inside the app:
+* Step 1: Open the EmoTalker app and sign in.
+* Step 2: Go to Profile, then Settings.
+* Step 3: Tap Delete account.
+* Step 4: Read the summary of what will be deleted and confirm.
+Your profile is hidden from other users straight away, and you are signed out of every device.
+2. Delete Your Account Without the App
+If you no longer have the app installed or cannot sign in, email info@bignext.io from your registered email address with the subject "Delete my EmoTalker account". Include the phone number or email address you used to sign up. We may ask you to confirm the request before we act on it.
+3. What We Delete
+* Your profile, display name, profile photo and language preferences.
+* Your login details and device notification tokens.
+* Your call history as shown in the app, favourites and settings.
+* Any unused coins in your wallet. Unused coins cannot be restored after your account is deleted.
+4. What We Keep and for How Long
+Some records must be kept even after your account is deleted, as explained in our Privacy Policy (https://emotalker.com/privacy-policy.html). They are:
+* Payment and wallet transaction records, kept for the period required by Indian tax and accounting laws.
+* Records of reports, blocks and safety investigations, kept for as long as needed to protect other users and meet legal obligations.
+* Information we are required to keep by law or by a valid order from a court or authority.
+These records are kept securely, are not used for any other purpose and are deleted or anonymised when they are no longer needed.
+5. How Long It Takes
+We complete deletion requests within 30 days. If you change your mind, contact us within 7 days of your request and we will try to restore your account.
+6. Contact
+For any question about your data or account deletion, email info@bignext.io or call +91 74066 66369.
+© 2026 EmoTalker. All rights reserved.

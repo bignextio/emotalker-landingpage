@@ -1,0 +1,26 @@
+Child Safety Standards
+Effective Date: December 16, 2026
+Last Updated: December 16, 2026
+1. Our Commitment
+EmoTalker is an app for adults aged 18 and over. We have zero tolerance for child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM) of any kind. This page sets out the standards EmoTalker follows to keep children safe, and how to report a concern.
+2. Adults Only
+* Every user must confirm that they are 18 or older when they sign up.
+* Hosts must complete identity and age verification before they can take calls.
+* Accounts that we believe belong to a person under 18 are suspended.
+3. What Is Not Allowed
+* Any content, conversation or behaviour that sexualises, grooms, exploits or endangers a child.
+* Sharing, requesting or linking to child sexual abuse material.
+* Using EmoTalker to contact, meet or arrange anything involving a child.
+Breaking these rules leads to permanent removal from EmoTalker, and we report it to the authorities.
+4. How to Report
+* In the app: open the person's profile or the call screen, tap Report, and choose "Fake profile or underage" or "Sexual or inappropriate content".
+* By email: write to info@bignext.io with the subject "Child safety". Include the user's name as shown in the app and the date and time of the call if you can.
+* If a child is in immediate danger, call 112. You can also report online at https://cybercrime.gov.in or call the National Cyber Crime Helpline on 1930.
+5. What We Do With Reports
+* Child safety reports are reviewed first, ahead of all other reports.
+* We suspend the reported account while we review it, where the report suggests a risk to a child.
+* We remove violating content and accounts, keep the records needed for an investigation, and report confirmed cases to the relevant authorities in India, including through the National Cyber Crime Reporting Portal, as required by law.
+* We cooperate with law enforcement requests made through proper legal channels.
+6. Child Safety Contact
+BigNext Technologies has a designated contact for child safety questions, including from app stores and law enforcement: info@bignext.io, +91 74066 66369.
+© 2026 EmoTalker. All rights reserved.
