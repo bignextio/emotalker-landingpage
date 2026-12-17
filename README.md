@@ -42,5 +42,5 @@ python3 src/build.py public
 
 ## Still to fill in
 
-- Google Play and App Store links. The buttons point to `#download` for now; search for `data-store` in `src/build.py`.
+- App Store link. The App Store button points to `#download` for now; search for `data-store` in `src/build.py`. Google Play is live (`PLAY_URL`).
 - Confirm the list of host languages in `LANGS` in `src/build.py`.
