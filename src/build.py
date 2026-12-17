@@ -38,7 +38,7 @@ def asset_v(name):
     import hashlib
     return hashlib.sha1((OUT / "assets" / name).read_bytes()).hexdigest()[:10]
 
-def head(title, desc, search):
+def head(title, desc, search, extra=""):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,14 +59,14 @@ def head(title, desc, search):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@600&family=Noto+Sans+Tamil:wght@600&family=Noto+Sans+Telugu:wght@600&family=Noto+Sans+Kannada:wght@600&family=Noto+Sans+Devanagari:wght@600&family=Noto+Sans+Bengali:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v={asset_v('site.css')}">
-</head>
+{extra}</head>
 <body>
 '''
 
-def nav(home):
+def nav(home, current=None):
     p = "" if home else "index.html"
-    links = [("How it works", "how"), ("Features", "features"), ("Languages", "languages"), ("Safety", "safety"), ("FAQ", "faq")]
-    li = "".join(f'<li><a href="{p}#{h}">{t}</a></li>' for t, h in links)
+    links = [("How it works", "#how"), ("Features", "#features"), ("Languages", "#languages"), ("Safety", "#safety"), ("About Us", "about"), ("FAQ", "#faq")]
+    li = "".join(f'<li><a href="{h if not h.startswith("#") else p + h}"{' aria-current="page"' if h == current else ""}>{t}</a></li>' for t, h in links)
     return f'''<header class="nav">
   <div class="wrap">
     <a class="logo" href="{p or '#top'}" aria-label="EmoTalker home"><img src="assets/img/emotalker-logo-horizontal-dark.svg" alt="EmoTalker" width="204" height="35"></a>
@@ -99,6 +99,7 @@ def footer(home):
         <li><a href="{p}#features">Features</a></li>
         <li><a href="{p}#wallet">Coins and wallet</a></li>
         <li><a href="{p}#safety">Safety and privacy</a></li>
+        <li><a href="about">About Us</a></li>
         <li><a href="{p}#faq">FAQ</a></li>
       </ul>
     </nav>
@@ -315,6 +316,201 @@ def index():
                  "Marketing website for EmoTalker, an Indian audio and video calling app where people pay with coins to talk with hosts in their own language. Dark plum design with a rose and marigold heart gradient, a phone mockup of available hosts, features, steps, languages, wallet, safety and FAQ, plus links to privacy, terms and refund policies.")
             + nav(True) + body + footer(True))
 
+# ---------- about page ----------
+SITE = "https://emotalker.com"
+LINKEDIN = svg('<path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>', extra='')
+
+# Founders and leadership, as Sarath gave them (2026-12-17). Order matters: founders first, then CTOs.
+# (name, role, schema jobTitle, LinkedIn or None, initials, avatar gradient, short description)
+LEADERS = [
+  ("Muhammed Hashim TS", "Co-Founder", "Co-Founder", "https://www.linkedin.com/in/hashim-wapwin/", "MH",
+   "linear-gradient(135deg,#FFB020,#FF4D6D)",
+   "Co-founded EmoTalker in Bengaluru to give everyone a warm, judgment-free voice to talk to in their own mother tongue."),
+  ("Fathima Eramthuruthy Sulaiman Kutty", "Co-Founder", "Co-Founder", None, "FK",
+   "linear-gradient(135deg,#E23C8E,#9B7BFF)",
+   "Co-founded EmoTalker with the belief that nobody should feel alone, and that a real conversation can change someone's day."),
+  ("Sarath Chandran", "Chief Technology Officer (CTO)", "Chief Technology Officer (CTO)", "https://www.linkedin.com/in/sarath-chandran-india/", "SC",
+   "linear-gradient(135deg,#22B8A7,#9B7BFF)",
+   "Leads technology at EmoTalker, building the real-time audio and video calling platform and keeping it private and reliable."),
+  ("Abison John", "Chief Technology Officer (CTO)", "Chief Technology Officer (CTO)", "https://www.linkedin.com/in/abisonjohn/", "AJ",
+   "linear-gradient(135deg,#9B7BFF,#FF4D6D)",
+   "Leads technology at EmoTalker, engineering the app, the coin wallet and the systems that keep every call safe and unrecorded."),
+]
+LANG_NAMES = ["Malayalam", "Tamil", "Telugu", "Kannada", "Hindi", "Bengali", "Marathi", "English"]
+
+def about_jsonld():
+    import json
+    org_id, app_id, parent_id = f"{SITE}/#organization", f"{SITE}/#app", "https://bignext.io/#organization"
+    def person(n, job, li):
+        d = {"@type": "Person", "name": n, "jobTitle": job, "worksFor": {"@id": org_id}}
+        if li: d["sameAs"] = [li]
+        return d
+    address = {"@type": "PostalAddress",
+               "streetAddress": "Krishna Amma Raju Layout Doraisani-Palya, 5, Rose Garden Rd, Krishnaraju Layout, JP Nagar 7th Phase",
+               "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560076", "addressCountry": "IN"}
+    graph = [
+      {"@type": "Organization", "@id": org_id, "name": "EmoTalker", "url": f"{SITE}/",
+       "logo": f"{SITE}/assets/img/icon-192.png", "slogan": "Someone to talk to, anytime.",
+       "description": "EmoTalker connects people to friendly, verified hosts over real-time audio and video calls in their mother tongue, with zero call recording and complete privacy.",
+       "foundingLocation": {"@type": "Place", "name": "Bengaluru, Karnataka, India"},
+       "founder": [person(n, job, li) for n, r, job, li, *_ in LEADERS if job == "Co-Founder"],
+       "employee": [person(n, job, li) for n, r, job, li, *_ in LEADERS if job != "Co-Founder"],
+       "parentOrganization": {"@id": parent_id},
+       "address": address, "email": EMAIL, "telephone": "+91-74066-66369",
+       "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": EMAIL,
+                        "telephone": "+91-74066-66369", "areaServed": "IN", "availableLanguage": LANG_NAMES}},
+      {"@type": "Organization", "@id": parent_id, "name": "BigNext Technologies", "url": "https://bignext.io/",
+       "address": address, "email": EMAIL, "subOrganization": {"@id": org_id}},
+      {"@type": "SoftwareApplication", "@id": app_id, "name": "EmoTalker", "url": f"{SITE}/",
+       "applicationCategory": "CommunicationApplication", "operatingSystem": "Android, iOS",
+       "description": "Real-time audio and video calls with friendly, verified hosts in Malayalam, Tamil, Telugu, Kannada, Hindi, Bengali, Marathi and English. Pay with coins, no subscriptions, calls are never recorded.",
+       "inLanguage": ["ml", "ta", "te", "kn", "hi", "bn", "mr", "en"],
+       "publisher": {"@id": org_id}, "author": {"@id": org_id},
+       "creator": [{"@id": org_id}]},
+      {"@type": "AboutPage", "@id": f"{SITE}/about#webpage", "url": f"{SITE}/about",
+       "name": "About EmoTalker: Founders and Leadership",
+       "description": "EmoTalker was founded in Bengaluru by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty. Its technology is led by CTOs Sarath Chandran and Abison John.",
+       "inLanguage": "en-IN", "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "EmoTalker", "url": f"{SITE}/", "publisher": {"@id": org_id}},
+       "about": {"@id": org_id}, "mainEntity": {"@id": org_id},
+       "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+         {"@type": "ListItem", "position": 2, "name": "About Us", "item": f"{SITE}/about"}]}},
+    ]
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
+    return f'<script type="application/ld+json">\n{data}\n</script>\n'
+
+def leader_card(n, role, job, li, ini, bg, desc):
+    # Avatar: initials on a brand gradient. To use a real headshot, put the photo in assets/img/team/
+    # and replace the <div class="lead-av"> with <img class="lead-av" src="assets/img/team/..." alt="{n}">.
+    link = (f'<a class="lead-li" href="{li}" target="_blank" rel="noopener noreferrer" aria-label="{n} on LinkedIn">{LINKEDIN}LinkedIn</a>'
+            if li else "")
+    return f'''<article class="card lead" itemscope itemtype="https://schema.org/Person">
+  <div class="lead-av" style="background:{bg}" aria-hidden="true">{ini}</div>
+  <div class="lead-body">
+    <h3 itemprop="name">{n}</h3>
+    <p class="lead-role" itemprop="jobTitle">{role}, EmoTalker</p>
+    <p>{desc}</p>
+    {link}
+  </div>
+</article>'''
+
+def about():
+    founders = "".join(leader_card(*l) for l in LEADERS if l[1] == "Co-Founder")
+    ctos = "".join(leader_card(*l) for l in LEADERS if l[1] != "Co-Founder")
+    langs = ", ".join(LANG_NAMES[:-1]) + " and " + LANG_NAMES[-1]
+    body = f'''<main id="main">
+
+<!-- ===== Hero ===== -->
+<section class="legal-hero about-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> / About Us</p>
+    <span class="pill"><span class="dot"></span>Made with love in Bengaluru</span>
+    <h1>Everyone deserves someone who listens, <span class="grad-text">in the language they dream in.</span></h1>
+    <p class="lede">EmoTalker was founded in Bengaluru by <strong>Muhammed Hashim TS</strong> and <strong>Fathima Eramthuruthy Sulaiman Kutty</strong>. Together with CTOs <strong>Sarath Chandran</strong> and <strong>Abison John</strong>, they built a safe, private place for real human conversations.</p>
+  </div>
+</section>
+
+<!-- ===== Our story & mission ===== -->
+<section class="band" id="story">
+  <div class="wrap split about-story">
+    <div>
+      <h2>Our story</h2>
+      <p class="lede">Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty founded EmoTalker in Bengaluru with a simple belief: everyone deserves a warm, judgment-free voice to talk to, especially in their own mother tongue.</p>
+      <p>Modern life often leaves people feeling isolated, even while they are constantly connected online. Sometimes you just want to talk. At 2 AM when you can't sleep, after a long day at work, or on a quiet Sunday far from home. And some feelings only make sense in the language you grew up with.</p>
+      <p>So they teamed up with CTOs Sarath Chandran and Abison John to build EmoTalker: a safe, private space for real human conversations, without subscriptions, algorithms or call recordings.</p>
+    </div>
+    <div class="card mission">
+      <div class="ico i-rose">{IC["heart"]}</div>
+      <h3>Our mission</h3>
+      <p>To connect people to friendly, verified hosts over real-time audio and video calls in their mother tongue ({langs}), with zero call recording and complete privacy.</p>
+      <ul class="ticks">
+        <li>{IC["mic"]}<span><b>Calls are never recorded.</b> Audio and video are processed only to connect your call.</span></li>
+        <li>{IC["user"]}<span><b>Real people.</b> Friendly, verified hosts, not bots or feeds.</span></li>
+        <li>{IC["coin"]}<span><b>No subscriptions.</b> Add coins and pay only for the calls you make.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Founders & leadership ===== -->
+<section class="band safety" id="leadership">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Founders &amp; Leadership</h2>
+      <p class="lede">EmoTalker is founded by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty, and its technology is led by Chief Technology Officers Sarath Chandran and Abison John.</p>
+    </div>
+    <h3 class="tier">Founders</h3>
+    <div class="leaders">{founders}</div>
+    <h3 class="tier">Technology leadership</h3>
+    <div class="leaders">{ctos}</div>
+  </div>
+</section>
+
+<!-- ===== Values / trust pillars ===== -->
+<section class="band" id="values">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What we stand for</h2>
+      <p class="lede">Three promises guide every decision we make about EmoTalker.</p>
+    </div>
+    <div class="grid3">
+      <article class="card"><div class="ico i-lag">{IC["shield"]}</div><h3>Safety first</h3><p>Calls are never recorded, hosts are verified, and harassment or abuse is not allowed. Every report from the app or by email is reviewed.</p></article>
+      <article class="card"><div class="ico i-lilac">{IC["lang"]}</div><h3>Native language support</h3><p>Talk in Malayalam, Tamil, Telugu, Kannada, Hindi, Bengali, Marathi or English. Filter hosts by language and find someone who speaks yours.</p></article>
+      <article class="card"><div class="ico i-gold">{IC["coin"]}</div><h3>Transparent coin pricing</h3><p>Coin packages and call rates are shown before you pay or call. No subscriptions, and your wallet lists every coin in and out.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Company details ===== -->
+<section class="band" id="company" style="padding-top:0">
+  <div class="wrap">
+    <div class="card company">
+      <div>
+        <h2>The company behind EmoTalker</h2>
+        <p>EmoTalker is a product of <strong>BigNext Technologies</strong>, Bengaluru, India. It was founded by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty, with Sarath Chandran and Abison John as Chief Technology Officers.</p>
+      </div>
+      <dl>
+        <div><dt>Product</dt><dd>EmoTalker</dd></div>
+        <div><dt>Parent company</dt><dd>BigNext Technologies</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+917406666369">{PHONE}</a></dd></div>
+        <div class="wide"><dt>Address</dt><dd><address>BigNext Technologies, Krishna Amma Raju Layout Doraisani-Palya, 5, Rose Garden Rd, Krishnaraju Layout, JP Nagar 7th Phase, Bengaluru, Karnataka 560076.</address></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Download CTA ===== -->
+<section class="band" id="download" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div style="position:relative;z-index:1">
+        <h2>Someone's ready to listen.</h2>
+        <p>Get EmoTalker on your phone and start your first conversation today.</p>
+      </div>
+      <div style="position:relative;z-index:1">{stores()}<p class="soon">Coming soon to Google Play and the App Store.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+'''
+    title = "About EmoTalker | Founders & Leadership"
+    desc = ("EmoTalker was founded in Bengaluru by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty, "
+            "with Sarath Chandran and Abison John as CTOs. A product of BigNext Technologies.")
+    extra = (f'<link rel="canonical" href="{SITE}/about">\n<meta property="og:url" content="{SITE}/about">\n'
+             + about_jsonld())
+    return (head(title, desc,
+                 "About Us page for EmoTalker: the founding story, mission, the founders Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty and CTOs Sarath Chandran and Abison John in a card grid, values, and company details for BigNext Technologies in Bengaluru.",
+                 extra)
+            + nav(False, "about") + body + footer(False))
+
+def sitemap():
+    pages = ["", "about", "privacy-policy.html", "terms.html", "refund.html",
+             "community-guidelines.html", "child-safety.html", "delete-account.html"]
+    urls = "".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in pages)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+
 # ---------- legal pages ----------
 def esc(s): return html.escape(s, quote=False)
 
@@ -440,6 +636,8 @@ def legal(txt, fname, page_title, short, desc, search):
 
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "index.html").write_text(index(), encoding="utf-8")
+(OUT / "about.html").write_text(about(), encoding="utf-8")
+sitemap()
 n1 = legal("privacy.txt", "privacy-policy.html", "Privacy Policy", "Privacy Policy",
       "How EmoTalker collects, uses, stores and protects your personal information.",
       "The EmoTalker privacy policy, explaining what personal, call, payment and device information the calling app collects and how it is used, shared, kept and protected. A long legal document with a contents list, set on a dark plum page.")
