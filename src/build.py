@@ -327,7 +327,7 @@ LEADERS = [
   ("Muhammed Hashim TS", "Co-Founder", "Co-Founder", "https://www.linkedin.com/in/hashim-wapwin/", "MH",
    "linear-gradient(135deg,#FFB020,#FF4D6D)",
    "Co-founded EmoTalker in Bengaluru to give everyone a warm, judgment-free voice to talk to in their own mother tongue."),
-  ("Fathima Eramthuruthy Sulaiman Kutty", "Co-Founder", "Co-Founder", None, "FK",
+  ("Fathima ES", "Co-Founder", "Co-Founder", None, "FE",
    "linear-gradient(135deg,#E23C8E,#9B7BFF)",
    "Co-founded EmoTalker with the belief that nobody should feel alone, and that a real conversation can change someone's day."),
   ("Abison John", "Chief Technology Officer (CTO)", "Chief Technology Officer (CTO)", "https://www.linkedin.com/in/abisonjohn/", "AJ",
@@ -371,7 +371,7 @@ def about_jsonld():
        "creator": [{"@id": org_id}]},
       {"@type": "AboutPage", "@id": f"{SITE}/about#webpage", "url": f"{SITE}/about",
        "name": "About EmoTalker: Founders and Leadership",
-       "description": "EmoTalker was founded in Bengaluru by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty. Its technology is led by CTO Abison John and VP of Engineering Sarath Chandran.",
+       "description": "EmoTalker was founded in Bengaluru by Muhammed Hashim TS and Fathima ES. Its technology is led by CTO Abison John and VP of Engineering Sarath Chandran.",
        "inLanguage": "en-IN", "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "EmoTalker", "url": f"{SITE}/", "publisher": {"@id": org_id}},
        "about": {"@id": org_id}, "mainEntity": {"@id": org_id},
        "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
@@ -408,7 +408,7 @@ def about():
     <p class="crumb"><a href="index.html">Home</a> / About Us</p>
     <span class="pill"><span class="dot"></span>Made with love in Bengaluru</span>
     <h1>Everyone deserves someone who listens, <span class="grad-text">in the language they dream in.</span></h1>
-    <p class="lede">EmoTalker was founded in Bengaluru by <strong>Muhammed Hashim TS</strong> and <strong>Fathima Eramthuruthy Sulaiman Kutty</strong>. Together with CTO <strong>Abison John</strong> and VP of Engineering <strong>Sarath Chandran</strong>, they built a safe, private place for real human conversations.</p>
+    <p class="lede">EmoTalker was founded in Bengaluru by <strong>Muhammed Hashim TS</strong> and <strong>Fathima ES</strong>. Together with CTO <strong>Abison John</strong> and VP of Engineering <strong>Sarath Chandran</strong>, they built a safe, private place for real human conversations.</p>
   </div>
 </section>
 
@@ -417,7 +417,7 @@ def about():
   <div class="wrap split about-story">
     <div>
       <h2>Our story</h2>
-      <p class="lede">Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty founded EmoTalker in Bengaluru with a simple belief: everyone deserves a warm, judgment-free voice to talk to, especially in their own mother tongue.</p>
+      <p class="lede">Muhammed Hashim TS and Fathima ES founded EmoTalker in Bengaluru with a simple belief: everyone deserves a warm, judgment-free voice to talk to, especially in their own mother tongue.</p>
       <p>Modern life often leaves people feeling isolated, even while they are constantly connected online. Sometimes you just want to talk. At 2 AM when you can't sleep, after a long day at work, or on a quiet Sunday far from home. And some feelings only make sense in the language you grew up with.</p>
       <p>So they teamed up with CTO Abison John and VP of Engineering Sarath Chandran to build EmoTalker: a safe, private space for real human conversations, without subscriptions, algorithms or call recordings.</p>
     </div>
@@ -439,7 +439,7 @@ def about():
   <div class="wrap">
     <div class="sec-head">
       <h2>Founders &amp; Leadership</h2>
-      <p class="lede">EmoTalker is founded by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty, and its technology is led by Chief Technology Officer Abison John and VP of Engineering Sarath Chandran.</p>
+      <p class="lede">EmoTalker is founded by Muhammed Hashim TS and Fathima ES, and its technology is led by Chief Technology Officer Abison John and VP of Engineering Sarath Chandran.</p>
     </div>
     <h3 class="tier">Founders</h3>
     <div class="leaders">{founders}</div>
@@ -469,7 +469,7 @@ def about():
     <div class="card company">
       <div>
         <h2>The company behind EmoTalker</h2>
-        <p>EmoTalker is a product of <strong>BigNext Technologies</strong>, Bengaluru, India. It was founded by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty, with Abison John as Chief Technology Officer and Sarath Chandran as VP of Engineering.</p>
+        <p>EmoTalker is a product of <strong>BigNext Technologies</strong>, Bengaluru, India. It was founded by Muhammed Hashim TS and Fathima ES, with Abison John as Chief Technology Officer and Sarath Chandran as VP of Engineering.</p>
       </div>
       <dl>
         <div><dt>Product</dt><dd>EmoTalker</dd></div>
@@ -497,12 +497,12 @@ def about():
 </main>
 '''
     title = "About EmoTalker | Founders & Leadership"
-    desc = ("EmoTalker was founded in Bengaluru by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty, "
+    desc = ("EmoTalker was founded in Bengaluru by Muhammed Hashim TS and Fathima ES, "
             "with Abison John as CTO and Sarath Chandran as VP of Engineering. A product of BigNext Technologies.")
     extra = (f'<link rel="canonical" href="{SITE}/about">\n<meta property="og:url" content="{SITE}/about">\n'
              + about_jsonld())
     return (head(title, desc,
-                 "About Us page for EmoTalker: the founding story, mission, the founders Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty CTO Abison John and VP of Engineering Sarath Chandran in a card grid, values, and company details for BigNext Technologies in Bengaluru.",
+                 "About Us page for EmoTalker: the founding story, mission, the founders Muhammed Hashim TS and Fathima ES CTO Abison John and VP of Engineering Sarath Chandran in a card grid, values, and company details for BigNext Technologies in Bengaluru.",
                  extra)
             + nav(False, "about") + body + footer(False))
 
