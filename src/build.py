@@ -29,6 +29,7 @@ IC = {
 }
 
 EMAIL = "info@bignext.io"
+PLAY_URL = "https://play.google.com/store/apps/details?id=io.bignext.emotalker"
 # Backend (Talkbee-backend) origin, without a path. The page calls {API_BASE}/api/v1/account-deletion/...
 API_BASE = "https://api.emotalker.com"
 PHONE = "+91 74066 66369"
@@ -79,7 +80,7 @@ def nav(home, current=None):
 
 def stores():
     return f'''<div class="stores">
-  <a class="store" href="#download" data-store="play" aria-label="Get it on Google Play (coming soon)">{IC["play"]}<span><small>GET IT ON</small><b>Google Play</b></span></a>
+  <a class="store" href="{PLAY_URL}" data-store="play" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">{IC["play"]}<span><small>GET IT ON</small><b>Google Play</b></span></a>
   <a class="store" href="#download" data-store="ios" aria-label="Download on the App Store (coming soon)">{IC["apple"]}<span><small>Download on the</small><b>App Store</b></span></a>
 </div>'''
 
@@ -182,7 +183,7 @@ def index():
       <p class="when"><span>Someone's here</span><span class="rot" aria-hidden="true"><span>at 2 AM.</span><span>on your lunch break.</span><span>after a long day.</span><span>on a quiet Sunday.</span></span><span class="sr">at 2 AM, on your lunch break, after a long day, on a quiet Sunday.</span></p>
       <p class="lede">EmoTalker connects you to friendly hosts over audio and video calls, in Malayalam, Tamil, Telugu, Hindi and more. Add coins, pick someone who is online, and start talking.</p>
       {stores()}
-      <p class="soon">The Android and iOS apps are launching soon.</p>
+      <p class="soon">Out now on Google Play. The iOS app is launching soon.</p>
       <ul class="hero-points">
         <li>{IC["check"]}Pay only with coins you add</li>
         <li>{IC["check"]}Calls are never recorded</li>
@@ -305,7 +306,7 @@ def index():
         <h2>Someone's ready to listen.</h2>
         <p>Get EmoTalker on your phone and start your first conversation today.</p>
       </div>
-      <div style="position:relative;z-index:1">{stores()}<p class="soon">Coming soon to Google Play and the App Store.</p></div>
+      <div style="position:relative;z-index:1">{stores()}<p class="soon">Out now on Google Play. Coming soon to the App Store.</p></div>
     </div>
   </div>
 </section>
@@ -363,6 +364,7 @@ def about_jsonld():
        "address": address, "email": EMAIL, "subOrganization": {"@id": org_id}},
       {"@type": "SoftwareApplication", "@id": app_id, "name": "EmoTalker", "url": f"{SITE}/",
        "applicationCategory": "CommunicationApplication", "operatingSystem": "Android, iOS",
+       "installUrl": PLAY_URL, "downloadUrl": PLAY_URL, "sameAs": [PLAY_URL],
        "description": "Real-time audio and video calls with friendly, verified hosts in Malayalam, Tamil, Telugu, Kannada, Hindi, Bengali, Marathi and English. Pay with coins, no subscriptions, calls are never recorded.",
        "inLanguage": ["ml", "ta", "te", "kn", "hi", "bn", "mr", "en"],
        "publisher": {"@id": org_id}, "author": {"@id": org_id},
@@ -488,7 +490,7 @@ def about():
         <h2>Someone's ready to listen.</h2>
         <p>Get EmoTalker on your phone and start your first conversation today.</p>
       </div>
-      <div style="position:relative;z-index:1">{stores()}<p class="soon">Coming soon to Google Play and the App Store.</p></div>
+      <div style="position:relative;z-index:1">{stores()}<p class="soon">Out now on Google Play. Coming soon to the App Store.</p></div>
     </div>
   </div>
 </section>
