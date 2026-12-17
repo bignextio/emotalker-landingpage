@@ -320,7 +320,7 @@ def index():
 SITE = "https://emotalker.com"
 LINKEDIN = svg('<path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>', extra='')
 
-# Founders and leadership, as Sarath gave them (2026-12-17). Order matters: founders first, then CTOs.
+# Founders and leadership, as Sarath gave them (2026-12-17). Order matters: founders first, then technology leadership.
 # (name, role, schema jobTitle, LinkedIn or None, initials, avatar gradient, short description)
 LEADERS = [
   ("Muhammed Hashim TS", "Co-Founder", "Co-Founder", "https://www.linkedin.com/in/hashim-wapwin/", "MH",
@@ -329,12 +329,12 @@ LEADERS = [
   ("Fathima Eramthuruthy Sulaiman Kutty", "Co-Founder", "Co-Founder", None, "FK",
    "linear-gradient(135deg,#E23C8E,#9B7BFF)",
    "Co-founded EmoTalker with the belief that nobody should feel alone, and that a real conversation can change someone's day."),
-  ("Sarath Chandran", "Chief Technology Officer (CTO)", "Chief Technology Officer (CTO)", "https://www.linkedin.com/in/sarath-chandran-india/", "SC",
-   "linear-gradient(135deg,#22B8A7,#9B7BFF)",
-   "Leads technology at EmoTalker, building the real-time audio and video calling platform and keeping it private and reliable."),
   ("Abison John", "Chief Technology Officer (CTO)", "Chief Technology Officer (CTO)", "https://www.linkedin.com/in/abisonjohn/", "AJ",
    "linear-gradient(135deg,#9B7BFF,#FF4D6D)",
    "Leads technology at EmoTalker, engineering the app, the coin wallet and the systems that keep every call safe and unrecorded."),
+  ("Sarath Chandran", "VP of Engineering", "VP of Engineering", "https://www.linkedin.com/in/sarath-chandran-india/", "SC",
+   "linear-gradient(135deg,#22B8A7,#9B7BFF)",
+   "Leads engineering at EmoTalker, building the real-time audio and video calling platform and keeping it private and reliable."),
 ]
 LANG_NAMES = ["Malayalam", "Tamil", "Telugu", "Kannada", "Hindi", "Bengali", "Marathi", "English"]
 
@@ -369,7 +369,7 @@ def about_jsonld():
        "creator": [{"@id": org_id}]},
       {"@type": "AboutPage", "@id": f"{SITE}/about#webpage", "url": f"{SITE}/about",
        "name": "About EmoTalker: Founders and Leadership",
-       "description": "EmoTalker was founded in Bengaluru by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty. Its technology is led by CTOs Sarath Chandran and Abison John.",
+       "description": "EmoTalker was founded in Bengaluru by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty. Its technology is led by CTO Abison John and VP of Engineering Sarath Chandran.",
        "inLanguage": "en-IN", "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "EmoTalker", "url": f"{SITE}/", "publisher": {"@id": org_id}},
        "about": {"@id": org_id}, "mainEntity": {"@id": org_id},
        "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
@@ -406,7 +406,7 @@ def about():
     <p class="crumb"><a href="index.html">Home</a> / About Us</p>
     <span class="pill"><span class="dot"></span>Made with love in Bengaluru</span>
     <h1>Everyone deserves someone who listens, <span class="grad-text">in the language they dream in.</span></h1>
-    <p class="lede">EmoTalker was founded in Bengaluru by <strong>Muhammed Hashim TS</strong> and <strong>Fathima Eramthuruthy Sulaiman Kutty</strong>. Together with CTOs <strong>Sarath Chandran</strong> and <strong>Abison John</strong>, they built a safe, private place for real human conversations.</p>
+    <p class="lede">EmoTalker was founded in Bengaluru by <strong>Muhammed Hashim TS</strong> and <strong>Fathima Eramthuruthy Sulaiman Kutty</strong>. Together with CTO <strong>Abison John</strong> and VP of Engineering <strong>Sarath Chandran</strong>, they built a safe, private place for real human conversations.</p>
   </div>
 </section>
 
@@ -417,7 +417,7 @@ def about():
       <h2>Our story</h2>
       <p class="lede">Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty founded EmoTalker in Bengaluru with a simple belief: everyone deserves a warm, judgment-free voice to talk to, especially in their own mother tongue.</p>
       <p>Modern life often leaves people feeling isolated, even while they are constantly connected online. Sometimes you just want to talk. At 2 AM when you can't sleep, after a long day at work, or on a quiet Sunday far from home. And some feelings only make sense in the language you grew up with.</p>
-      <p>So they teamed up with CTOs Sarath Chandran and Abison John to build EmoTalker: a safe, private space for real human conversations, without subscriptions, algorithms or call recordings.</p>
+      <p>So they teamed up with CTO Abison John and VP of Engineering Sarath Chandran to build EmoTalker: a safe, private space for real human conversations, without subscriptions, algorithms or call recordings.</p>
     </div>
     <div class="card mission">
       <div class="ico i-rose">{IC["heart"]}</div>
@@ -437,7 +437,7 @@ def about():
   <div class="wrap">
     <div class="sec-head">
       <h2>Founders &amp; Leadership</h2>
-      <p class="lede">EmoTalker is founded by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty, and its technology is led by Chief Technology Officers Sarath Chandran and Abison John.</p>
+      <p class="lede">EmoTalker is founded by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty, and its technology is led by Chief Technology Officer Abison John and VP of Engineering Sarath Chandran.</p>
     </div>
     <h3 class="tier">Founders</h3>
     <div class="leaders">{founders}</div>
@@ -467,7 +467,7 @@ def about():
     <div class="card company">
       <div>
         <h2>The company behind EmoTalker</h2>
-        <p>EmoTalker is a product of <strong>BigNext Technologies</strong>, Bengaluru, India. It was founded by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty, with Sarath Chandran and Abison John as Chief Technology Officers.</p>
+        <p>EmoTalker is a product of <strong>BigNext Technologies</strong>, Bengaluru, India. It was founded by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty, with Abison John as Chief Technology Officer and Sarath Chandran as VP of Engineering.</p>
       </div>
       <dl>
         <div><dt>Product</dt><dd>EmoTalker</dd></div>
@@ -496,11 +496,11 @@ def about():
 '''
     title = "About EmoTalker | Founders & Leadership"
     desc = ("EmoTalker was founded in Bengaluru by Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty, "
-            "with Sarath Chandran and Abison John as CTOs. A product of BigNext Technologies.")
+            "with Abison John as CTO and Sarath Chandran as VP of Engineering. A product of BigNext Technologies.")
     extra = (f'<link rel="canonical" href="{SITE}/about">\n<meta property="og:url" content="{SITE}/about">\n'
              + about_jsonld())
     return (head(title, desc,
-                 "About Us page for EmoTalker: the founding story, mission, the founders Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty and CTOs Sarath Chandran and Abison John in a card grid, values, and company details for BigNext Technologies in Bengaluru.",
+                 "About Us page for EmoTalker: the founding story, mission, the founders Muhammed Hashim TS and Fathima Eramthuruthy Sulaiman Kutty CTO Abison John and VP of Engineering Sarath Chandran in a card grid, values, and company details for BigNext Technologies in Bengaluru.",
                  extra)
             + nav(False, "about") + body + footer(False))
 
